@@ -328,6 +328,7 @@ td{padding:12px 16px;font-size:15px;vertical-align:middle;}
     <button class="nav-tab" onclick="switchTab('timeline')">TRADE TIMELINE</button>
     <button class="nav-tab" onclick="switchTab('ages')">AGE CHART</button>
     <button class="nav-tab" onclick="switchTab('standings')">STANDINGS</button>
+    <button class="nav-tab" onclick="switchTab('schedule-comp')">SCHEDULE COMPARISON</button>
     <button class="nav-tab" onclick="switchTab('constitution')">CONSTITUTION</button>
   </div>
   <select id="nav-mobile-select" class="nav-mobile-select" onchange="switchTab(this.value);this.blur();" style="display:none;">
@@ -341,6 +342,7 @@ td{padding:12px 16px;font-size:15px;vertical-align:middle;}
     <option value="timeline">Trade Timeline</option>
     <option value="ages">Age Chart</option>
     <option value="standings">Standings</option>
+    <option value="schedule-comp">Schedule Comparison</option>
     <option value="constitution">Constitution</option>
   </select>
 
@@ -398,7 +400,7 @@ td{padding:12px 16px;font-size:15px;vertical-align:middle;}
           </table>
         </div>
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <span class="footer-note">KTC values last updated <strong>Sep 28, 2026</strong> · Dynasty · PPR · 10-team</span>
+          <span class="footer-note">KTC values last updated <strong>Nov 3, 2026</strong> · Dynasty · PPR · 10-team</span>
           <span class="footer-note" id="roster-count"></span>
         </div>
       </div>
@@ -502,6 +504,16 @@ td{padding:12px 16px;font-size:15px;vertical-align:middle;}
   <div class="panel" id="panel-standings">
     <span class="section-label">League finish history by year</span>
     <div id="standings-wrap"></div>
+  </div>
+
+  <!-- ══════ SCHEDULE COMPARISON PANEL ══════ -->
+  <div class="panel" id="panel-schedule-comp">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+      <span class="section-label" style="margin:0">Schedule comparisons &amp; weekly record vs all teams</span>
+      <select id="schedcomp-season" onchange="renderScheduleComp()" style="background:var(--surface,#161616);color:var(--text);border:1px solid var(--border);padding:4px 8px;font-family:'DM Mono',monospace;font-size:12px;"></select>
+    </div>
+    <div id="schedcomp-status" style="font-size:12px;color:var(--text-muted);margin-bottom:12px;"></div>
+    <div id="schedcomp-wrap"></div>
   </div>
 
   <!-- ══════ CONSTITUTION PANEL ══════ -->
@@ -1041,6 +1053,308 @@ const KTC = {
         {name:"Devin Neal",pos:"RB",ktc:2063},{name:"Will Howard",pos:"QB",ktc:1973},
         {name:"Drew Allar",pos:"QB",ktc:1650}
       ]}
+    ],
+    'Nov 3, 2026': [
+      {name:"Team Zesty Boys",score:99,avgAge:25.9,posRanks:{QB:4,RB:1,WR:2,TE:5},ownFirst:false,players:[
+        {name:"Jahmyr Gibbs",pos:"RB",ktc:9999},{name:"Ja'Marr Chase",pos:"WR",ktc:8440},
+        {name:"Caleb Williams",pos:"QB",ktc:8095},{name:"Drake London",pos:"WR",ktc:6732},
+        {name:"Tetairoa McMillan",pos:"WR",ktc:6527},{name:"James Cook",pos:"RB",ktc:6483},
+        {name:"Colston Loveland",pos:"TE",ktc:6344},{name:"Ashton Jeanty",pos:"RB",ktc:6342},
+        {name:"Carnell Tate",pos:"WR",ktc:5563},{name:"Jalen Coker",pos:"WR",ktc:4745},
+        {name:"Jadarian Price",pos:"RB",ktc:4234},{name:"Terrance Ferguson",pos:"TE",ktc:3450,ir:true},
+        {name:"D.J. Moore",pos:"WR",ktc:3400},{name:"Cam Ward",pos:"QB",ktc:3392},
+        {name:"De'Zhaun Stribling",pos:"WR",ktc:3378,ir:true},{name:"Eli Raridon",pos:"TE",ktc:3374},
+        {name:"Mike Evans",pos:"WR",ktc:3280},{name:"Malik Willis",pos:"QB",ktc:3204},
+        {name:"Mike Washington Jr.",pos:"RB",ktc:3196},{name:"Chris Bell",pos:"WR",ktc:3063},
+        {name:"Jonathon Brooks",pos:"RB",ktc:2770,ir:true},{name:"Rachaad White",pos:"RB",ktc:2702},
+        {name:"Pat Bryant",pos:"WR",ktc:2603,ir:true},{name:"Deebo Samuel",pos:"WR",ktc:2467},
+        {name:"Aaron Rodgers",pos:"QB",ktc:2314}
+      ]},
+      {name:"Memphis Mad Dogs",score:80,avgAge:27.4,posRanks:{QB:2,RB:8,WR:1,TE:4},ownFirst:false,players:[
+        {name:"Jaxon Smith-Njigba",pos:"WR",ktc:9999},{name:"Josh Allen",pos:"QB",ktc:9971},
+        {name:"Amon-Ra St. Brown",pos:"WR",ktc:7528},{name:"George Pickens",pos:"WR",ktc:5523},
+        {name:"Harold Fannin",pos:"TE",ktc:5107},{name:"DeVonta Smith",pos:"WR",ktc:4946},
+        {name:"Quinshon Judkins",pos:"RB",ktc:4923},{name:"Dak Prescott",pos:"QB",ktc:4910},
+        {name:"Omar Cooper Jr.",pos:"WR",ktc:4725},{name:"George Kittle",pos:"TE",ktc:4473},
+        {name:"TreVeyon Henderson",pos:"RB",ktc:3739},{name:"Eli Stowers",pos:"TE",ktc:3224},
+        {name:"Jaylin Noel",pos:"WR",ktc:2767,ir:true},{name:"Dylan Sampson",pos:"RB",ktc:2749},
+        {name:"Ted Hurst",pos:"WR",ktc:2719},{name:"David Montgomery",pos:"RB",ktc:2693},
+        {name:"Jalen McMillan",pos:"WR",ktc:2516,ir:true},{name:"Ryan Flournoy",pos:"WR",ktc:2510},
+        {name:"Geno Smith",pos:"QB",ktc:2452},{name:"Mike Gesicki",pos:"TE",ktc:2385},
+        {name:"Emanuel Wilson",pos:"RB",ktc:2336},{name:"Alvin Kamara",pos:"RB",ktc:2023},
+        {name:"Demond Claiborne",pos:"RB",ktc:1936},{name:"Keenan Allen",pos:"WR",ktc:1856},
+        {name:"David Njoku",pos:"TE",ktc:1778,ir:true},{name:"Jauan Jennings",pos:"WR",ktc:1686}
+      ]},
+      {name:"Texas LoneStars",score:73,avgAge:27.4,posRanks:{QB:5,RB:5,WR:6,TE:1},ownFirst:false,players:[
+        {name:"Brock Bowers",pos:"TE",ktc:8993},{name:"Puka Nacua",pos:"WR",ktc:7967},
+        {name:"Jordan Love",pos:"QB",ktc:6074},{name:"Patrick Mahomes",pos:"QB",ktc:5970},
+        {name:"Bucky Irving",pos:"RB",ktc:5559},{name:"Nico Collins",pos:"WR",ktc:5553},
+        {name:"Kyren Williams",pos:"RB",ktc:5447},{name:"Tucker Kraft",pos:"TE",ktc:5370},
+        {name:"Chase Brown",pos:"RB",ktc:4678},{name:"Rashee Rice",pos:"WR",ktc:4383},
+        {name:"Saquon Barkley",pos:"RB",ktc:4110},{name:"Marvin Harrison Jr.",pos:"WR",ktc:3470},
+        {name:"Davante Adams",pos:"WR",ktc:3108,ir:true},{name:"Woody Marks",pos:"RB",ktc:3095},
+        {name:"Dallas Goedert",pos:"TE",ktc:3067},{name:"Hunter Henry",pos:"TE",ktc:3007},
+        {name:"Travis Hunter",pos:"WR",ktc:2822},{name:"Rico Dowdle",pos:"RB",ktc:2738},
+        {name:"Deshaun Watson",pos:"QB",ktc:2731},{name:"Zachariah Branch",pos:"WR",ktc:2519},
+        {name:"Tank Dell",pos:"WR",ktc:2491},{name:"Cyrus Allen",pos:"WR",ktc:2356},
+        {name:"Courtland Sutton",pos:"WR",ktc:2324},{name:"Tanner McKee",pos:"QB",ktc:2148},
+        {name:"Shedeur Sanders",pos:"QB",ktc:2101},{name:"Samaje Perine",pos:"RB",ktc:1596}
+      ]},
+      {name:"Seanysleepers",score:72,avgAge:26.6,posRanks:{QB:3,RB:4,WR:4,TE:3},ownFirst:false,players:[
+        {name:"Malik Nabers",pos:"WR",ktc:7480},{name:"Brock Purdy",pos:"QB",ktc:6986},
+        {name:"Jonathan Taylor",pos:"RB",ktc:6390},{name:"Tyler Warren",pos:"TE",ktc:5983},
+        {name:"Garrett Wilson",pos:"WR",ktc:5866},{name:"De'Von Achane",pos:"RB",ktc:5470,ir:true},
+        {name:"Jaxson Dart",pos:"QB",ktc:5418,ir:true},{name:"Isaiah Likely",pos:"TE",ktc:5412},
+        {name:"Christian McCaffrey",pos:"RB",ktc:5381},{name:"Jared Goff",pos:"QB",ktc:5093},
+        {name:"Ladd McConkey",pos:"WR",ktc:4474},{name:"Michael Wilson",pos:"WR",ktc:4459},
+        {name:"Germie Bernard",pos:"WR",ktc:4242},{name:"Antonio Williams",pos:"WR",ktc:3490},
+        {name:"Josh Downs",pos:"WR",ktc:3250},{name:"Kaelon Black",pos:"RB",ktc:3156},
+        {name:"Travis Kelce",pos:"TE",ktc:3088},{name:"Wan'Dale Robinson",pos:"WR",ktc:2834},
+        {name:"Seth McGowan",pos:"RB",ktc:2560},{name:"Mark Andrews",pos:"TE",ktc:2531},
+        {name:"Darius Cooper",pos:"WR",ktc:2230},{name:"Mac Jones",pos:"QB",ktc:2227},
+        {name:"Oscar Delp",pos:"TE",ktc:2185},{name:"Bam Knight",pos:"RB",ktc:1529},
+        {name:"Eli Heidenreich",pos:"RB",ktc:1485},{name:"Tyreek Hill",pos:"WR",ktc:1211}
+      ]},
+      {name:"The Schedule",score:71,avgAge:26.9,posRanks:{QB:8,RB:2,WR:8,TE:2},ownFirst:false,players:[
+        {name:"Bijan Robinson",pos:"RB",ktc:9723},{name:"Trey McBride",pos:"TE",ktc:8165},
+        {name:"Drake Maye",pos:"QB",ktc:7698},{name:"Chris Olave",pos:"WR",ktc:6484},
+        {name:"Tee Higgins",pos:"WR",ktc:5637},{name:"Javonte Williams",pos:"RB",ktc:5142},
+        {name:"Kyle Pitts",pos:"TE",ktc:3828},{name:"A.J. Brown",pos:"WR",ktc:3809},
+        {name:"Josh Jacobs",pos:"RB",ktc:3602},{name:"Rhamondre Stevenson",pos:"RB",ktc:3292},
+        {name:"Brian Thomas Jr.",pos:"WR",ktc:3232},{name:"RJ Harvey",pos:"RB",ktc:3154,ir:true},
+        {name:"Kyler Murray",pos:"QB",ktc:3142},{name:"AJ Barner",pos:"TE",ktc:2913},
+        {name:"Stefon Diggs",pos:"WR",ktc:2769},{name:"Jakobi Meyers",pos:"WR",ktc:2702},
+        {name:"Daniel Jones",pos:"QB",ktc:2697},{name:"J.K. Dobbins",pos:"RB",ktc:2662},
+        {name:"Demario Douglas",pos:"WR",ktc:2524},{name:"Brian Robinson",pos:"RB",ktc:2515},
+        {name:"Kenneth Gainwell",pos:"RB",ktc:2449},{name:"Terry McLaurin",pos:"WR",ktc:2425,ir:true},
+        {name:"Isaiah Bond",pos:"WR",ktc:1841},{name:"Dohnte Meyers",pos:"WR",ktc:1774},
+        {name:"Jack Endries",pos:"TE",ktc:1502},{name:"Quinn Ewers",pos:"QB",ktc:1245}
+      ]},
+      {name:"Geriatric Nutsacks",score:66,avgAge:25.3,posRanks:{QB:7,RB:3,WR:3,TE:9},ownFirst:false,players:[
+        {name:"Kenneth Walker III",pos:"RB",ktc:7288},{name:"Zay Flowers",pos:"WR",ktc:6504},
+        {name:"Jayden Daniels",pos:"QB",ktc:6469},{name:"Parker Washington",pos:"WR",ktc:6028},
+        {name:"Luther Burden",pos:"WR",ktc:6003},{name:"Breece Hall",pos:"RB",ktc:5097},
+        {name:"KC Concepcion",pos:"WR",ktc:5050},{name:"Omarion Hampton",pos:"RB",ktc:4360},
+        {name:"Dalton Kincaid",pos:"TE",ktc:3995},{name:"Sam Darnold",pos:"QB",ktc:3822},
+        {name:"Michael Penix Jr.",pos:"QB",ktc:3814},{name:"Braelon Allen",pos:"RB",ktc:3764},
+        {name:"Kyle Monangai",pos:"RB",ktc:3729},{name:"Travis Etienne",pos:"RB",ktc:3297,ir:true},
+        {name:"J.J. McCarthy",pos:"QB",ktc:3234},{name:"Ja'Kobi Lane",pos:"WR",ktc:3227},
+        {name:"DK Metcalf",pos:"WR",ktc:3114},{name:"Tre Tucker",pos:"WR",ktc:3075},
+        {name:"Chigoziem Okonkwo",pos:"TE",ktc:3015},{name:"Malachi Fields",pos:"WR",ktc:2975},
+        {name:"Mason Taylor",pos:"TE",ktc:2955},{name:"Jayden Reed",pos:"WR",ktc:2777,ir:true},
+        {name:"Keaton Mitchell",pos:"RB",ktc:2434},{name:"Nicholas Singleton",pos:"RB",ktc:2353},
+        {name:"Elic Ayomanor",pos:"WR",ktc:2199},{name:"Kendrick Bourne",pos:"WR",ktc:1740}
+      ]},
+      {name:"Beast Infection",score:49,avgAge:27.3,posRanks:{QB:6,RB:9,WR:7,TE:7},ownFirst:false,players:[
+        {name:"CeeDee Lamb",pos:"WR",ktc:7283},{name:"Christian Watson",pos:"WR",ktc:5659},
+        {name:"Chuba Hubbard",pos:"RB",ktc:4688},{name:"Justin Herbert",pos:"QB",ktc:4659},
+        {name:"Jaylen Warren",pos:"RB",ktc:4539},{name:"Rome Odunze",pos:"WR",ktc:4297},
+        {name:"Jalen Hurts",pos:"QB",ktc:4212,ir:true},{name:"Baker Mayfield",pos:"QB",ktc:3548},
+        {name:"Matthew Stafford",pos:"QB",ktc:3398},{name:"Ty Simpson",pos:"QB",ktc:3303},
+        {name:"Zach Charbonnet",pos:"RB",ktc:3301},{name:"T.J. Hockenson",pos:"TE",ktc:3244},
+        {name:"Alec Pierce",pos:"WR",ktc:3167,ir:true},{name:"Jake Ferguson",pos:"TE",ktc:3052},
+        {name:"Pat Freiermuth",pos:"TE",ktc:3024},{name:"Oronde Gadsden",pos:"TE",ktc:3012},
+        {name:"Xavier Worthy",pos:"WR",ktc:2966},{name:"Adonai Mitchell",pos:"WR",ktc:2898},
+        {name:"Malik Washington",pos:"WR",ktc:2861},{name:"Jordan Mason",pos:"RB",ktc:2839},
+        {name:"Ricky Pearsall",pos:"WR",ktc:2725,ir:true},{name:"Quentin Johnston",pos:"WR",ktc:2560},
+        {name:"Aaron Jones",pos:"RB",ktc:2533},{name:"Colby Parkinson",pos:"TE",ktc:2340},
+        {name:"Jalen Milroe",pos:"QB",ktc:1946}
+      ]},
+      {name:"Golden Showers",score:49,avgAge:27.5,posRanks:{QB:9,RB:10,WR:5,TE:10},ownFirst:false,players:[
+        {name:"Justin Jefferson",pos:"WR",ktc:6692},{name:"Lamar Jackson",pos:"QB",ktc:6610},
+        {name:"Matthew Golden",pos:"WR",ktc:6117},{name:"Emeka Egbuka",pos:"WR",ktc:5301},
+        {name:"D'Andre Swift",pos:"RB",ktc:4879},{name:"Bo Nix",pos:"QB",ktc:4589},
+        {name:"Derrick Henry",pos:"RB",ktc:4502},{name:"Makai Lemon",pos:"WR",ktc:4447},
+        {name:"Michael Mayer",pos:"TE",ktc:3188},{name:"Juwan Johnson",pos:"TE",ktc:3002},
+        {name:"Khalil Shakir",pos:"WR",ktc:2840},{name:"Tyler Allgeier",pos:"RB",ktc:2780},
+        {name:"Devaughn Vele",pos:"WR",ktc:2751},{name:"Carson Beck",pos:"QB",ktc:2736},
+        {name:"Dontayvion Wicks",pos:"WR",ktc:2681},{name:"Dalton Schultz",pos:"TE",ktc:2678},
+        {name:"Kirk Cousins",pos:"QB",ktc:2656},{name:"Isaac TeSlaa",pos:"WR",ktc:2422},
+        {name:"Chris Godwin",pos:"WR",ktc:2392},{name:"Michael Pittman",pos:"WR",ktc:2390,ir:true},
+        {name:"Cade Otton",pos:"TE",ktc:2356},{name:"Tyjae Spears",pos:"RB",ktc:2317},
+        {name:"Chris Rodriguez",pos:"RB",ktc:2217},{name:"Chimere Dike",pos:"WR",ktc:1876}
+      ]},
+      {name:"Burrow my \uD83D\uDE1B in TDs",score:48,avgAge:24.8,posRanks:{QB:1,RB:7,WR:10,TE:6},ownFirst:true,players:[
+        {name:"Joe Burrow",pos:"QB",ktc:7065},{name:"Trevor Lawrence",pos:"QB",ktc:6863},
+        {name:"C.J. Stroud",pos:"QB",ktc:5427},{name:"Fernando Mendoza",pos:"QB",ktc:5397},
+        {name:"Sam LaPorta",pos:"TE",ktc:5215},{name:"Denzel Boston",pos:"WR",ktc:4879},
+        {name:"Kenyon Sadiq",pos:"TE",ktc:4611},{name:"Cam Skattebo",pos:"RB",ktc:4176},
+        {name:"Blake Corum",pos:"RB",ktc:3752},{name:"Jordan Addison",pos:"WR",ktc:3302},
+        {name:"Emmett Johnson",pos:"RB",ktc:3102},{name:"Jayden Higgins",pos:"WR",ktc:2948,ir:true},
+        {name:"Jacory Croskey-Merritt",pos:"RB",ktc:2834,ir:true},{name:"Kendre Miller",pos:"RB",ktc:2445},
+        {name:"Kimani Vidal",pos:"RB",ktc:2273},{name:"Elijah Sarratt",pos:"WR",ktc:2203},
+        {name:"Jaylen Wright",pos:"RB",ktc:2078},{name:"Chris Brazzell II",pos:"WR",ktc:2017,ir:true},
+        {name:"Jack Bech",pos:"WR",ktc:2009},{name:"Efton Chism",pos:"WR",ktc:2006},
+        {name:"Xavier Hutchinson",pos:"WR",ktc:1988},{name:"Skyler Bell",pos:"WR",ktc:1911},
+        {name:"Isaiah Davis",pos:"RB",ktc:1824},{name:"Kaleb Johnson",pos:"RB",ktc:1799},
+        {name:"Marquise Brown",pos:"WR",ktc:918}
+      ]},
+      {name:"The Young Love Affair",score:46,avgAge:26.2,posRanks:{QB:10,RB:6,WR:9,TE:8},ownFirst:false,players:[
+        {name:"Jeremiyah Love",pos:"RB",ktc:6471},{name:"Bhayshul Tuten",pos:"RB",ktc:5562},
+        {name:"Bryce Young",pos:"QB",ktc:5364},{name:"Tyler Shough",pos:"QB",ktc:5096},
+        {name:"Jordyn Tyson",pos:"WR",ktc:5064,ir:true},{name:"Jameson Williams",pos:"WR",ktc:4709},
+        {name:"Jonah Coleman",pos:"RB",ktc:4061},{name:"Ollie Gordon II",pos:"RB",ktc:3601},
+        {name:"Brenton Strange",pos:"TE",ktc:3538},{name:"Jaylen Waddle",pos:"WR",ktc:3509},
+        {name:"Caleb Douglas",pos:"WR",ktc:3308},{name:"Tony Pollard",pos:"RB",ktc:3124},
+        {name:"Keon Coleman",pos:"WR",ktc:3058},{name:"Romeo Doubs",pos:"WR",ktc:2789,ir:true},
+        {name:"Tre Harris",pos:"WR",ktc:2620},{name:"Gunnar Helm",pos:"TE",ktc:2447},
+        {name:"Rashid Shaheed",pos:"WR",ktc:2398},{name:"Jacoby Brissett",pos:"QB",ktc:2337},
+        {name:"Tank Bigsby",pos:"RB",ktc:2296,ir:true},{name:"Max Klare",pos:"TE",ktc:2294},
+        {name:"Drew Allar",pos:"QB",ktc:2293},{name:"Tyler Higbee",pos:"TE",ktc:2291},
+        {name:"Darren Waller",pos:"TE",ktc:2138},{name:"Tory Horton",pos:"WR",ktc:2100},
+        {name:"Cooper Kupp",pos:"WR",ktc:1604},{name:"Will Howard",pos:"QB",ktc:1534}
+      ]},
+    ],
+    'Oct 21, 2026': [
+      {name:"Team Zesty Boys",score:99,avgAge:26.1,posRanks:{QB:7,RB:1,WR:1,TE:5},ownFirst:false,players:[
+        {name:"Jahmyr Gibbs",pos:"RB",ktc:9999},{name:"Ja'Marr Chase",pos:"WR",ktc:8580},
+        {name:"Caleb Williams",pos:"QB",ktc:7487},{name:"Ashton Jeanty",pos:"RB",ktc:6902},
+        {name:"Drake London",pos:"WR",ktc:6812},{name:"Tetairoa McMillan",pos:"WR",ktc:6690},
+        {name:"James Cook",pos:"RB",ktc:6371},{name:"Colston Loveland",pos:"TE",ktc:5839},
+        {name:"Carnell Tate",pos:"WR",ktc:5569},{name:"Jalen Coker",pos:"WR",ktc:4843},
+        {name:"Jadarian Price",pos:"RB",ktc:4427,ir:true},{name:"Mike Evans",pos:"WR",ktc:3687},
+        {name:"Terrance Ferguson",pos:"TE",ktc:3436,ir:true},{name:"D.J. Moore",pos:"WR",ktc:3429},
+        {name:"De'Zhaun Stribling",pos:"WR",ktc:3413,ir:true},{name:"Cam Ward",pos:"QB",ktc:3304},
+        {name:"Chris Bell",pos:"WR",ktc:3139},{name:"Mike Washington Jr.",pos:"RB",ktc:3057},
+        {name:"Eli Raridon",pos:"TE",ktc:3009},{name:"Malik Willis",pos:"QB",ktc:3009},
+        {name:"Jonathon Brooks",pos:"RB",ktc:2755,ir:true},{name:"Pat Bryant",pos:"WR",ktc:2721,ir:true},
+        {name:"Deebo Samuel",pos:"WR",ktc:2610},{name:"Rachaad White",pos:"RB",ktc:2485},
+        {name:"Aaron Rodgers",pos:"QB",ktc:2250},{name:"Brandin Cooks",pos:"WR",ktc:576}
+      ]},
+      {name:"Memphis Mad Dogs",score:78,avgAge:27.2,posRanks:{QB:2,RB:7,WR:2,TE:4},ownFirst:false,players:[
+        {name:"Jaxon Smith-Njigba",pos:"WR",ktc:9996},{name:"Josh Allen",pos:"QB",ktc:9979},
+        {name:"Amon-Ra St. Brown",pos:"WR",ktc:7472},{name:"George Pickens",pos:"WR",ktc:5664},
+        {name:"DeVonta Smith",pos:"WR",ktc:5249},{name:"Harold Fannin",pos:"TE",ktc:5027},
+        {name:"Dak Prescott",pos:"QB",ktc:4983},{name:"Quinshon Judkins",pos:"RB",ktc:4668},
+        {name:"George Kittle",pos:"TE",ktc:4568},{name:"TreVeyon Henderson",pos:"RB",ktc:4316},
+        {name:"Omar Cooper Jr.",pos:"WR",ktc:3725},{name:"Eli Stowers",pos:"TE",ktc:3120,ir:true},
+        {name:"Ted Hurst",pos:"WR",ktc:2772},{name:"David Montgomery",pos:"RB",ktc:2698},
+        {name:"Dylan Sampson",pos:"RB",ktc:2541,ir:true},{name:"Emanuel Wilson",pos:"RB",ktc:2443},
+        {name:"Geno Smith",pos:"QB",ktc:2430},{name:"Mike Gesicki",pos:"TE",ktc:2333},
+        {name:"Kayshon Boutte",pos:"WR",ktc:2231},{name:"Ryan Flournoy",pos:"WR",ktc:2188},
+        {name:"Alvin Kamara",pos:"RB",ktc:2171},{name:"Demond Claiborne",pos:"RB",ktc:2038},
+        {name:"David Njoku",pos:"TE",ktc:1901,ir:true},{name:"Keenan Allen",pos:"WR",ktc:1727},
+        {name:"Dameon Pierce",pos:"RB",ktc:1459},{name:"Tahj Brooks",pos:"RB",ktc:1207}
+      ]},
+      {name:"Texas LoneStars",score:77,avgAge:26.8,posRanks:{QB:4,RB:4,WR:4,TE:1},ownFirst:false,players:[
+        {name:"Brock Bowers",pos:"TE",ktc:9127},{name:"Puka Nacua",pos:"WR",ktc:8226},
+        {name:"Patrick Mahomes",pos:"QB",ktc:6305},{name:"Nico Collins",pos:"WR",ktc:6064},
+        {name:"Kyren Williams",pos:"RB",ktc:5618},{name:"Jordan Love",pos:"QB",ktc:5597},
+        {name:"Tucker Kraft",pos:"TE",ktc:5262},{name:"Bucky Irving",pos:"RB",ktc:5206},
+        {name:"Chase Brown",pos:"RB",ktc:5137},{name:"Rashee Rice",pos:"WR",ktc:4436},
+        {name:"Saquon Barkley",pos:"RB",ktc:4233},{name:"Marvin Harrison Jr.",pos:"WR",ktc:3788},
+        {name:"Davante Adams",pos:"WR",ktc:3517,ir:true},{name:"Dallas Goedert",pos:"TE",ktc:3124},
+        {name:"Woody Marks",pos:"RB",ktc:3113},{name:"Deshaun Watson",pos:"QB",ktc:2774},
+        {name:"Hunter Henry",pos:"TE",ktc:2711},{name:"Jalon Daniels",pos:"QB",ktc:2573},
+        {name:"Rico Dowdle",pos:"RB",ktc:2572},{name:"Zachariah Branch",pos:"WR",ktc:2557},
+        {name:"Travis Hunter",pos:"WR",ktc:2505},{name:"Cyrus Allen",pos:"WR",ktc:2423},
+        {name:"Tank Dell",pos:"WR",ktc:2323,ir:true},{name:"MarShawn Lloyd",pos:"RB",ktc:2132},
+        {name:"Shedeur Sanders",pos:"QB",ktc:2112},{name:"Josh Cameron",pos:"WR",ktc:1994}
+      ]},
+      {name:"Seanysleepers",score:73,avgAge:26.9,posRanks:{QB:3,RB:5,WR:3,TE:3},ownFirst:false,players:[
+        {name:"Malik Nabers",pos:"WR",ktc:7225},{name:"Brock Purdy",pos:"QB",ktc:7134},
+        {name:"Jonathan Taylor",pos:"RB",ktc:6597},{name:"Tyler Warren",pos:"TE",ktc:6201},
+        {name:"Garrett Wilson",pos:"WR",ktc:6102},{name:"De'Von Achane",pos:"RB",ktc:5588,ir:true},
+        {name:"Jaxson Dart",pos:"QB",ktc:5443,ir:true},{name:"Isaiah Likely",pos:"TE",ktc:5434},
+        {name:"Christian McCaffrey",pos:"RB",ktc:5422},{name:"Jared Goff",pos:"QB",ktc:5022},
+        {name:"Michael Wilson",pos:"WR",ktc:4676},{name:"Ladd McConkey",pos:"WR",ktc:4490},
+        {name:"Germie Bernard",pos:"WR",ktc:3831},{name:"Antonio Williams",pos:"WR",ktc:3271},
+        {name:"Josh Downs",pos:"WR",ktc:3257},{name:"Travis Kelce",pos:"TE",ktc:3219},
+        {name:"Kaelon Black",pos:"RB",ktc:3005},{name:"Wan'Dale Robinson",pos:"WR",ktc:2871},
+        {name:"Mark Andrews",pos:"TE",ktc:2736},{name:"Darius Cooper",pos:"WR",ktc:2249},
+        {name:"Oscar Delp",pos:"TE",ktc:2248},{name:"Mac Jones",pos:"QB",ktc:2207},
+        {name:"Jameis Winston",pos:"QB",ktc:1962},{name:"Eli Heidenreich",pos:"RB",ktc:1531},
+        {name:"Tyreek Hill",pos:"WR",ktc:1400}
+      ]},
+      {name:"The Schedule",score:72,avgAge:26.9,posRanks:{QB:9,RB:2,WR:8,TE:2},ownFirst:false,players:[
+        {name:"Bijan Robinson",pos:"RB",ktc:9990},{name:"Trey McBride",pos:"TE",ktc:8011},
+        {name:"Drake Maye",pos:"QB",ktc:7299},{name:"Chris Olave",pos:"WR",ktc:6558},
+        {name:"Tee Higgins",pos:"WR",ktc:5194},{name:"Javonte Williams",pos:"RB",ktc:5115},
+        {name:"A.J. Brown",pos:"WR",ktc:4440},{name:"Kyle Pitts",pos:"TE",ktc:3752},
+        {name:"Josh Jacobs",pos:"RB",ktc:3458},{name:"Kyler Murray",pos:"QB",ktc:3369},
+        {name:"RJ Harvey",pos:"RB",ktc:3261},{name:"Rhamondre Stevenson",pos:"RB",ktc:3238},
+        {name:"Brian Thomas Jr.",pos:"WR",ktc:3120},{name:"Daniel Jones",pos:"QB",ktc:3111},
+        {name:"AJ Barner",pos:"TE",ktc:2882},{name:"Terry McLaurin",pos:"WR",ktc:2852},
+        {name:"Roman Wilson",pos:"WR",ktc:2825,ir:true},{name:"J.K. Dobbins",pos:"RB",ktc:2803},
+        {name:"Jakobi Meyers",pos:"WR",ktc:2739},{name:"Stefon Diggs",pos:"WR",ktc:2700},
+        {name:"Brian Robinson",pos:"RB",ktc:2667},{name:"Kenneth Gainwell",pos:"RB",ktc:2379},
+        {name:"Isaiah Bond",pos:"WR",ktc:1892},{name:"Dohnte Meyers",pos:"WR",ktc:1846},
+        {name:"Jack Endries",pos:"TE",ktc:1484},{name:"Quinn Ewers",pos:"QB",ktc:1255}
+      ]},
+      {name:"Geriatric Nutsacks",score:64,avgAge:25.2,posRanks:{QB:10,RB:3,WR:5,TE:10},ownFirst:false,players:[
+        {name:"Kenneth Walker III",pos:"RB",ktc:7529},{name:"Zay Flowers",pos:"WR",ktc:6380},
+        {name:"Parker Washington",pos:"WR",ktc:6280},{name:"Jayden Daniels",pos:"QB",ktc:6173},
+        {name:"Luther Burden",pos:"WR",ktc:5308},{name:"Breece Hall",pos:"RB",ktc:5304},
+        {name:"KC Concepcion",pos:"WR",ktc:4625},{name:"Omarion Hampton",pos:"RB",ktc:4617},
+        {name:"Dalton Kincaid",pos:"TE",ktc:4015},{name:"Kyle Monangai",pos:"RB",ktc:3937},
+        {name:"Sam Darnold",pos:"QB",ktc:3830},{name:"Michael Penix Jr.",pos:"QB",ktc:3722},
+        {name:"Travis Etienne",pos:"RB",ktc:3283,ir:true},{name:"Braelon Allen",pos:"RB",ktc:3277},
+        {name:"DK Metcalf",pos:"WR",ktc:3224},{name:"Ja'Kobi Lane",pos:"WR",ktc:3187},
+        {name:"Malachi Fields",pos:"WR",ktc:2986},{name:"Tre Tucker",pos:"WR",ktc:2848},
+        {name:"Jayden Reed",pos:"WR",ktc:2795,ir:true},{name:"Keaton Mitchell",pos:"RB",ktc:2691},
+        {name:"Chigoziem Okonkwo",pos:"TE",ktc:2672},{name:"Mason Taylor",pos:"TE",ktc:2538},
+        {name:"J.J. McCarthy",pos:"QB",ktc:2488},{name:"Nicholas Singleton",pos:"RB",ktc:2437},
+        {name:"Kendrick Bourne",pos:"WR",ktc:1859},{name:"Cade Klubnik",pos:"QB",ktc:1857}
+      ]},
+      {name:"Golden Showers",score:51,avgAge:27.4,posRanks:{QB:6,RB:10,WR:6,TE:8},ownFirst:false,players:[
+        {name:"Lamar Jackson",pos:"QB",ktc:7093},{name:"Justin Jefferson",pos:"WR",ktc:7021},
+        {name:"Matthew Golden",pos:"WR",ktc:5723},{name:"Emeka Egbuka",pos:"WR",ktc:5299},
+        {name:"Derrick Henry",pos:"RB",ktc:5045},{name:"D'Andre Swift",pos:"RB",ktc:4720},
+        {name:"Bo Nix",pos:"QB",ktc:4325},{name:"Makai Lemon",pos:"WR",ktc:4228},
+        {name:"Juwan Johnson",pos:"TE",ktc:3336},{name:"Michael Mayer",pos:"TE",ktc:3258},
+        {name:"Khalil Shakir",pos:"WR",ktc:2884},{name:"Carson Beck",pos:"QB",ktc:2772},
+        {name:"Dontayvion Wicks",pos:"WR",ktc:2767},{name:"Dalton Schultz",pos:"TE",ktc:2765},
+        {name:"Tyler Allgeier",pos:"RB",ktc:2758},{name:"Devaughn Vele",pos:"WR",ktc:2747},
+        {name:"Kirk Cousins",pos:"QB",ktc:2671},{name:"Isaac TeSlaa",pos:"WR",ktc:2476},
+        {name:"Chris Godwin",pos:"WR",ktc:2453},{name:"Michael Pittman",pos:"WR",ktc:2448,ir:true},
+        {name:"Cade Otton",pos:"TE",ktc:2441},{name:"Tyjae Spears",pos:"RB",ktc:2389},
+        {name:"Chris Rodriguez",pos:"RB",ktc:2205},{name:"Chimere Dike",pos:"WR",ktc:1851}
+      ]},
+      {name:"Beast Infection",score:50,avgAge:27.4,posRanks:{QB:5,RB:9,WR:7,TE:7},ownFirst:false,players:[
+        {name:"CeeDee Lamb",pos:"WR",ktc:7105},{name:"Christian Watson",pos:"WR",ktc:5758},
+        {name:"Justin Herbert",pos:"QB",ktc:4762},{name:"Chuba Hubbard",pos:"RB",ktc:4639},
+        {name:"Jaylen Warren",pos:"RB",ktc:4491},{name:"Rome Odunze",pos:"WR",ktc:4432},
+        {name:"Jalen Hurts",pos:"QB",ktc:4247,ir:true},{name:"Baker Mayfield",pos:"QB",ktc:3629},
+        {name:"Matthew Stafford",pos:"QB",ktc:3618},{name:"Ty Simpson",pos:"QB",ktc:3336},
+        {name:"Zach Charbonnet",pos:"RB",ktc:3318,ir:true},{name:"Alec Pierce",pos:"WR",ktc:3287,ir:true},
+        {name:"Jake Ferguson",pos:"TE",ktc:3208},{name:"Xavier Worthy",pos:"WR",ktc:3149},
+        {name:"T.J. Hockenson",pos:"TE",ktc:3121},{name:"Oronde Gadsden",pos:"TE",ktc:3118},
+        {name:"Pat Freiermuth",pos:"TE",ktc:3097},{name:"Adonai Mitchell",pos:"WR",ktc:2945},
+        {name:"Malik Washington",pos:"WR",ktc:2856},{name:"Jordan Mason",pos:"RB",ktc:2789,ir:true},
+        {name:"Aaron Jones",pos:"RB",ktc:2745},{name:"Ricky Pearsall",pos:"WR",ktc:2700,ir:true},
+        {name:"Quentin Johnston",pos:"WR",ktc:2568},{name:"Courtland Sutton",pos:"WR",ktc:2363},
+        {name:"Jalen Milroe",pos:"QB",ktc:1964}
+      ]},
+      {name:"Burrow my \uD83D\uDE1B in TDs",score:48,avgAge:24.8,posRanks:{QB:1,RB:8,WR:10,TE:6},ownFirst:true,players:[
+        {name:"Joe Burrow",pos:"QB",ktc:6847},{name:"Trevor Lawrence",pos:"QB",ktc:6755},
+        {name:"Sam LaPorta",pos:"TE",ktc:5406},{name:"Fernando Mendoza",pos:"QB",ktc:5377},
+        {name:"C.J. Stroud",pos:"QB",ktc:5341},{name:"Denzel Boston",pos:"WR",ktc:5132},
+        {name:"Kenyon Sadiq",pos:"TE",ktc:4913},{name:"Cam Skattebo",pos:"RB",ktc:3975},
+        {name:"Blake Corum",pos:"RB",ktc:3452},{name:"Jordan Addison",pos:"WR",ktc:3363},
+        {name:"Emmett Johnson",pos:"RB",ktc:3072},{name:"Jacory Croskey-Merritt",pos:"RB",ktc:3007,ir:true},
+        {name:"Jayden Higgins",pos:"WR",ktc:2982,ir:true},{name:"Kendre Miller",pos:"RB",ktc:2538},
+        {name:"Kimani Vidal",pos:"RB",ktc:2480},{name:"Elijah Sarratt",pos:"WR",ktc:2220},
+        {name:"Jaylen Wright",pos:"RB",ktc:2172},{name:"Jack Bech",pos:"WR",ktc:2067,ir:true},
+        {name:"Chris Brazzell II",pos:"WR",ktc:2062,ir:true},{name:"Skyler Bell",pos:"WR",ktc:2001},
+        {name:"Xavier Hutchinson",pos:"WR",ktc:1958},{name:"Kaleb Johnson",pos:"RB",ktc:1918},
+        {name:"Efton Chism",pos:"WR",ktc:1798},{name:"Isaiah Davis",pos:"RB",ktc:1786},
+        {name:"Marquise Brown",pos:"WR",ktc:886}
+      ]},
+      {name:"The Young Love Affair",score:46,avgAge:26.0,posRanks:{QB:8,RB:6,WR:9,TE:9},ownFirst:false,players:[
+        {name:"Jeremiyah Love",pos:"RB",ktc:6682},{name:"Bryce Young",pos:"QB",ktc:5937},
+        {name:"Bhayshul Tuten",pos:"RB",ktc:5324},{name:"Tyler Shough",pos:"QB",ktc:5305},
+        {name:"Jordyn Tyson",pos:"WR",ktc:5080,ir:true},{name:"Jameson Williams",pos:"WR",ktc:4424},
+        {name:"Jaylen Waddle",pos:"WR",ktc:3889},{name:"Brenton Strange",pos:"TE",ktc:3576},
+        {name:"Jonah Coleman",pos:"RB",ktc:3253,ir:true},{name:"Ollie Gordon II",pos:"RB",ktc:3250},
+        {name:"Keon Coleman",pos:"WR",ktc:3134},{name:"Caleb Douglas",pos:"WR",ktc:3018},
+        {name:"Romeo Doubs",pos:"WR",ktc:2920,ir:true},{name:"Tony Pollard",pos:"RB",ktc:2696},
+        {name:"Tre Harris",pos:"WR",ktc:2682},{name:"Jacoby Brissett",pos:"QB",ktc:2582},
+        {name:"Rashid Shaheed",pos:"WR",ktc:2447},{name:"Tank Bigsby",pos:"RB",ktc:2394,ir:true},
+        {name:"Gunnar Helm",pos:"TE",ktc:2384},{name:"Drew Allar",pos:"QB",ktc:2358},
+        {name:"Tyler Higbee",pos:"TE",ktc:2319},{name:"Max Klare",pos:"TE",ktc:2302},
+        {name:"Darren Waller",pos:"TE",ktc:2233},{name:"Tory Horton",pos:"WR",ktc:2159},
+        {name:"Will Howard",pos:"QB",ktc:1647},{name:"Jauan Jennings",pos:"WR",ktc:1624}
+      ]},
     ],
     'Sep 28, 2026': [
       {name:"Team Zesty Boys",score:99,avgAge:25.7,posRanks:{QB:6,RB:1,WR:1,TE:5},ownFirst:false,players:[
@@ -4026,7 +4340,7 @@ const KTC = {
       ]}
     ]
   },
-  currentVersion: 'Sep 28, 2026',
+  currentVersion: 'Nov 3, 2026',
   
   // Get current teams data
   getCurrentData: function() {
@@ -6379,7 +6693,7 @@ function buildTradeCard(t){
 
 /* ── TAB SWITCHING ─────────────────────────────────────── */
 function switchTab(tab){
-  document.querySelectorAll('.nav-tab').forEach((t,i)=>t.classList.toggle('active',['roster','team-rosters','trades','waivers','rookie-draft','picks','records','timeline','ages','standings','constitution'][i]===tab));
+  document.querySelectorAll('.nav-tab').forEach((t,i)=>t.classList.toggle('active',['roster','team-rosters','trades','waivers','rookie-draft','picks','records','timeline','ages','standings','schedule-comp','constitution'][i]===tab));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===`panel-${tab}`));
   const sel=document.getElementById('nav-mobile-select');
   if(sel&&sel.value!==tab) sel.value=tab;
@@ -6394,8 +6708,108 @@ function switchTab(tab){
   if(tab==='timeline'){renderTimeline();}
   if(tab==='ages'){renderAgeChart();setAgeSubTab(activeAgeSubTab);}
   if(tab==='standings'){renderStandings();}
+  if(tab==='schedule-comp'){initScheduleComp();}
   if(tab==='constitution'){initConstitutionPanel();}
 
+}
+
+
+/* ── SCHEDULE COMPARISON TAB ───────────────────────────── */
+const schedCompCache = {};
+function initScheduleComp(){
+  const sel=document.getElementById('schedcomp-season');
+  if(!sel.options.length){
+    ALL_LEAGUE_IDS.forEach(l=>{const o=document.createElement('option');o.value=l.lid;o.textContent=l.season;sel.appendChild(o);});
+  }
+  renderScheduleComp();
+}
+async function loadScheduleCompData(lid){
+  if(schedCompCache[lid]) return schedCompCache[lid];
+  const [league,users,rosters,state]=await Promise.all([
+    fetch(`${SLEEPER}/league/${lid}`).then(r=>r.json()),
+    fetch(`${SLEEPER}/league/${lid}/users`).then(r=>r.json()),
+    fetch(`${SLEEPER}/league/${lid}/rosters`).then(r=>r.json()),
+    fetch(`${SLEEPER}/state/nfl`).then(r=>r.json()).catch(()=>null)
+  ]);
+  const uMap={};
+  users.forEach(u=>{uMap[u.user_id]=(u.metadata&&u.metadata.team_name)||u.display_name||u.username;});
+  const names={};
+  rosters.forEach(r=>{names[r.roster_id]=uMap[r.owner_id]||`Team ${r.roster_id}`;});
+  const lastReg=(league.settings&&league.settings.playoff_week_start?league.settings.playoff_week_start-1:14);
+  let maxWeek=lastReg;
+  if(String(league.season)===String(state&&state.season)&&state.week){
+    maxWeek=Math.min(lastReg,(state.season_type==='regular'?state.week-1:lastReg));
+  }
+  const weekNums=Array.from({length:Math.max(maxWeek,0)},(_,i)=>i+1);
+  const weeks=await Promise.all(weekNums.map(w=>fetch(`${SLEEPER}/league/${lid}/matchups/${w}`).then(r=>r.json()).catch(()=>[])));
+  const games=[]; // {week, scores:{rid:pts}, opp:{rid:oppRid}}
+  weeks.forEach((m,i)=>{
+    if(!Array.isArray(m)||!m.length) return;
+    const by={};m.forEach(x=>{(by[x.matchup_id]=by[x.matchup_id]||[]).push(x);});
+    const scores={},opp={};
+    Object.values(by).forEach(pair=>{
+      pair.forEach(x=>{scores[x.roster_id]=x.points||0;});
+      if(pair.length===2){opp[pair[0].roster_id]=pair[1].roster_id;opp[pair[1].roster_id]=pair[0].roster_id;}
+    });
+    const all=Object.values(scores);
+    if(all.length&&all.every(v=>v>0)) games.push({week:i+1,scores,opp});
+  });
+  return schedCompCache[lid]={names,games};
+}
+function recStr(w,l,t){return `${w}-${l}${t?`-${t}`:''}`;}
+async function renderScheduleComp(){
+  const lid=document.getElementById('schedcomp-season').value;
+  const wrap=document.getElementById('schedcomp-wrap'),st=document.getElementById('schedcomp-status');
+  st.textContent='Loading matchups from Sleeper...';wrap.innerHTML='';
+  let data;
+  try{data=await loadScheduleCompData(lid);}catch(e){st.textContent='Failed to load Sleeper data.';return;}
+  const {names,games}=data;
+  if(!games.length){st.textContent='No completed weeks yet.';return;}
+  st.textContent=`Based on ${games.length} completed week${games.length>1?'s':''}.`;
+  const ids=Object.keys(names).map(Number);
+  // Weekly record vs all teams
+  const weekly={};ids.forEach(id=>weekly[id]={weeks:{},w:0,l:0,t:0});
+  games.forEach(g=>{
+    ids.forEach(id=>{
+      let w=0,l=0,t=0;
+      ids.forEach(o=>{if(o===id)return;const a=g.scores[id],b=g.scores[o];if(a>b)w++;else if(a<b)l++;else t++;});
+      weekly[id].weeks[g.week]={w,l,t};weekly[id].w+=w;weekly[id].l+=l;weekly[id].t+=t;
+    });
+  });
+  // Schedule comparisons: row team's scores vs column team's opponents
+  const cmp={};
+  ids.forEach(r=>{cmp[r]={};ids.forEach(c=>{
+    let w=0,l=0,t=0;
+    games.forEach(g=>{
+      let o=g.opp[c];if(o===undefined)return;
+      const a=g.scores[r];const b=(o===r)?g.scores[c]:g.scores[o];
+      if(a>b)w++;else if(a<b)l++;else t++;
+    });
+    cmp[r][c]={w,l,t};
+  });});
+  const order=ids.slice().sort((a,b)=>{const A=weekly[a],B=weekly[b];return (B.w+B.t/2)-(A.w+A.t/2)||B.w-A.w;});
+  const cell='padding:8px 12px;text-align:center;border-bottom:1px solid var(--border);font-size:12px;white-space:nowrap;';
+  const nameCell='padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:12px;white-space:nowrap;';
+  const hd='padding:8px 12px;text-align:center;font-size:11px;font-weight:600;border-bottom:1px solid var(--border);white-space:nowrap;';
+  const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  let h=`<div class="table-wrap" style="margin-bottom:32px;"><div style="font-size:15px;margin:0 0 8px;">Schedule Comparisons</div>
+    <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">Rows = team's scores &middot; Columns = whose schedule they play. Shaded = actual record.</div>
+    <table style="width:100%;border-collapse:collapse;"><thead><tr><th style="${hd};text-align:left">Teams</th>${order.map(c=>`<th style="${hd}">${esc(names[c])}</th>`).join('')}</tr></thead><tbody>`;
+  order.forEach(r=>{
+    h+=`<tr><td style="${nameCell}">${esc(names[r])}</td>`;
+    order.forEach(c=>{const x=cmp[r][c];h+=`<td style="${cell}${r===c?'background:rgba(128,128,128,0.25);':''}">${recStr(x.w,x.l,x.t)}</td>`;});
+    h+='</tr>';
+  });
+  h+='</tbody></table></div>';
+  h+=`<div class="table-wrap"><div style="font-size:15px;margin:0 0 8px;">Weekly Record vs All Teams</div>
+    <table style="width:100%;border-collapse:collapse;"><thead><tr><th style="${hd};text-align:left">Team Name</th>${games.map(g=>`<th style="${hd}">${g.week}</th>`).join('')}<th style="${hd}">Total</th></tr></thead><tbody>`;
+  order.forEach(id=>{
+    h+=`<tr><td style="${nameCell}">${esc(names[id])}</td>`;
+    games.forEach(g=>{const x=weekly[id].weeks[g.week];h+=`<td style="${cell}">${recStr(x.w,x.l,x.t)}</td>`;});
+    h+=`<td style="${cell}font-weight:600;">${recStr(weekly[id].w,weekly[id].l,weekly[id].t)}</td></tr>`;
+  });
+  h+='</tbody></table></div>';
+  wrap.innerHTML=h;
 }
 
 /* Rookie Draft Results Functions */
